@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prototipe dashboard visualisasi data kelompok dengan data dummy pengembangan.">
+  <title>Dashboard Visualisasi Data Kelompok</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi dashboard">
+      <div class="brand">
+        <span class="brand-text">
+          <strong>Dashboard Data</strong>
+          <small>CAK4XBB3</small>
+        </span>
+      </div>
+      <nav class="side-nav">
+        <a class="is-active" href="#ringkasan"><span class="nav-label">Ringkasan</span></a>
+        <a href="#chart-line"><span aria-hidden="true">01</span><span class="nav-label">Tren</span></a>
+        <a href="#chart-bar"><span aria-hidden="true">02</span><span class="nav-label">Ranking</span></a>
+        <a href="#chart-doughnut"><span aria-hidden="true">03</span><span class="nav-label">Proporsi</span></a>
+        <a href="#chart-scatter"><span aria-hidden="true">04</span><span class="nav-label">Scatter Plot</span></a>
+        <a href="#chart-stacked"><span aria-hidden="true">05</span><span class="nav-label">Lanjutan</span></a>
+        <a href="#chart-mixed"><span aria-hidden="true">06</span><span class="nav-label">Mixed</span></a>
+        <a href="#tabel-verifikasi"><span class="nav-label">Tabel Verifikasi</span></a>
+        <a href="#panel-sumber"><span class="nav-label">Panel Info Sumber</span></a>
+      </nav>
+      <button class="collapse-button" id="collapseButton" type="button" aria-label="Ciutkan sidebar">‹ <span
+          class="nav-label">Ciutkan Rail</span></button>
+    </aside>
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+    <main class="main-content" id="ringkasan">
+      <header class="navbar">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Buka menu"
+          aria-expanded="false">☰</button>
+        <div class="page-title">
+          <p>CAK4XBB3</p>
+          <h1>Dashboard Visualisasi Data</h1>
+        </div>
+        <div class="navbar-actions">
+          <span class="status-tag">Data dummy pengembangan</span>
+          <button id="downloadCsvButton" type="button">Unduh CSV</button>
+          <button id="themeButton" type="button" aria-pressed="false">Tema Gelap</button>
+        </div>
+      </header>
+
+      <section class="filter-bar" aria-label="Filter dashboard">
+        <label>
+          Kategori
+          <select id="categoryFilter">
+            <option value="all">Semua kategori</option>
+            <option value="A">Kategori A</option>
+            <option value="B">Kategori B</option>
+            <option value="C">Kategori C</option>
+            <option value="D">Kategori D</option>
+          </select>
+        </label>
+        <label>
+          Periode
+          <select id="periodFilter">
+            <option value="all">Semua periode</option>
+            <option value="first">Periode 1 sampai 3</option>
+            <option value="second">Periode 4 sampai 6</option>
+          </select>
+        </label>
+        <button id="resetFilterButton" type="button">Reset Filter</button>
+      </section>
+
+      <section class="stat-grid" aria-label="Kartu statistik">
+        <article class="stat-card stat-primary">
+          <p>Total Nilai Dummy</p>
+          <strong id="statTotal">0</strong>
+          <small>Data dummy</small>
+        </article>
+        <article class="stat-card">
+          <p>Rata-rata per Periode</p>
+          <strong id="statAverage">0</strong>
+          <small>Satuan belum ditentukan</small>
+        </article>
+        <article class="stat-card">
+          <p>Kategori Tertinggi</p>
+          <strong id="statTopCategory">-</strong>
+          <small id="statTopValue">Berdasarkan data dummy</small>
+        </article>
+      </section>
+
+      <section class="info-panel" id="panel-sumber" aria-labelledby="infoTitle">
+        <div>
+          <p class="eyebrow">Panel Informasi</p>
+          <h2 id="infoTitle">Metadata dan Sumber Data</h2>
+        </div>
+        <dl>
+          <div>
+            <dt>Nama dataset</dt>
+            <dd>Belum ditentukan</dd>
+          </div>
+          <div>
+            <dt>URL sumber resmi</dt>
+            <dd>Belum ditentukan</dd>
+          </div>
+          <div>
+            <dt>Jumlah baris</dt>
+            <dd>Minimal 10 baris</dd>
+          </div>
+          <div>
+            <dt>Variabel dan satuan</dt>
+            <dd>Belum ditentukan</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="chart-grid" aria-label="Visualisasi data">
+        <article class="chart-card" id="chart-line">
+          <p class="chart-number">01 · Line Chart</p>
+          <h2>Tren Nilai menurut Periode</h2>
+          <p class="chart-note">Perubahan nilai pada setiap periode.</p>
+          <div class="chart-box"><canvas id="lineChart" aria-label="Line chart tren nilai dummy"></canvas></div>
+        </article>
+
+        <article class="chart-card" id="chart-bar">
+          <p class="chart-number">02 · Bar Chart</p>
+          <h2>Ranking Nilai per Kategori</h2>
+          <p class="chart-note">Perbandingan total nilai antarkategori.</p>
+          <div class="chart-box"><canvas id="barChart" aria-label="Bar chart ranking nilai dummy"></canvas></div>
+        </article>
+
+        <article class="chart-card" id="chart-doughnut">
+          <p class="chart-number">03 · Doughnut Chart</p>
+          <h2>Proporsi Nilai per Kategori</h2>
+          <p class="chart-note">Bagian setiap kategori dari total nilai.</p>
+          <div class="chart-box"><canvas id="doughnutChart" aria-label="Doughnut chart proporsi nilai dummy"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card" id="chart-scatter">
+          <p class="chart-number">04 · Scatter Plot</p>
+          <h2>Hubungan Variabel X dan Y</h2>
+          <p class="chart-note">Sebaran titik berdasarkan variabel X dan Y.</p>
+          <div class="chart-box"><canvas id="scatterChart" aria-label="Scatter plot hubungan variabel dummy"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card" id="chart-stacked">
+          <p class="chart-number">05 · Stacked Bar</p>
+          <h2>Komposisi Kategori per Periode</h2>
+          <p class="chart-note">Susunan nilai kategori pada setiap periode.</p>
+          <div class="chart-box"><canvas id="stackedChart" aria-label="Stacked bar komposisi dummy"></canvas></div>
+        </article>
+
+        <article class="chart-card" id="chart-mixed">
+          <p class="chart-number">06 · Mixed Bar dan Line</p>
+          <h2>Volume dan Laju Perubahan</h2>
+          <p class="chart-note">Volume dan laju perubahan pada setiap periode.</p>
+          <div class="chart-box"><canvas id="mixedChart" aria-label="Mixed chart volume dan laju dummy"></canvas></div>
+        </article>
+      </section>
+
+      <section class="table-panel" id="tabel-verifikasi" aria-labelledby="tableTitle">
+        <div class="table-heading">
+          <div>
+            <p class="eyebrow">Verifikasi</p>
+            <h2 id="tableTitle">Tabel Verifikasi Data Dummy</h2>
+          </div>
+          <p>Klik judul kolom untuk mengurutkan.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><button type="button" data-sort="category">Kategori</button></th>
+                <th><button type="button" data-sort="total">Total</button></th>
+                <th><button type="button" data-sort="average">Rata-rata</button></th>
+                <th><button type="button" data-sort="share">Proporsi</button></th>
+              </tr>
+            </thead>
+            <tbody id="verificationTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
